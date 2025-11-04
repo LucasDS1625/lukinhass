@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu BMC Interativo</title>
+  <style>
+    /* ---------- ESTILOS GERAIS ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #4a00e0, #8e2de2);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      font-size: 2.5rem;
+      text-shadow: 0 0 10px #fff;
+    }
+
+    .bmc-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, 200px);
+      gap: 15px;
+      width: 90%;
+      max-width: 1000px;
+    }
+
+    .item {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 15px;
+      padding: 15px;
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .item:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    }
+
+    .titulo {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    p {
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    /* ---------- POSIÇÃO DOS ITENS ---------- */
+    .parcerias { grid-column: 1 / 2; grid-row: 1 / 3; }
+    .atividades { grid-column: 2 / 3; grid-row: 1 / 2; }
+    .recursos { grid-column: 2 / 3; grid-row: 2 / 3; }
+    .propostas { grid-column: 3 / 4; grid-row: 1 / 2; }
+    .relacionamento { grid-column: 3 / 4; grid-row: 2 / 3; }
+    .canais { grid-column: 4 / 5; grid-row: 1 / 2; }
+    .clientes { grid-column: 4 / 5; grid-row: 2 / 3; }
+    .custos { grid-column: 1 / 3; grid-row: 3 / 4; }
+    .receitas { grid-column: 3 / 5; grid-row: 3 / 4; }
+
+    /* ---------- EFEITO DE BRILHO ---------- */
+    .item::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(60deg, transparent, rgba(255,255,255,0.3), transparent);
+      transform: rotate(45deg);
+      transition: 1s;
+    }
+
+    .item:hover::before {
+      top: 100%;
+      left: 100%;
+    }
+
+    /* ---------- BOTÃO DE SURPRESA ---------- */
+    button {
+      margin-top: 25px;
+      background: #fff;
+      color: #4a00e0;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #8e2de2;
+      color: #fff;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🧠 Meu BMC Interativo</h1>
+
+  <div class="bmc-container">
+    <div class="item parcerias">
+      <div class="titulo">Parcerias-Chave</div>
+      <p>Empresas parceiras que ajudam no crescimento do negócio.</p>
+    </div>
+
+    <div class="item atividades">
+      <div class="titulo">Atividades-Chave</div>
+      <p>Principais ações que tornam o negócio possível.</p>
+    </div>
+
+    <div class="item recursos">
+      <div class="titulo">Recursos-Chave</div>
+      <p>Ferramentas, pessoas e tecnologias essenciais.</p>
+    </div>
+
+    <div class="item propostas">
+      <div class="titulo">Proposta de Valor</div>
+      <p>O que torna seu produto único e valioso para o cliente.</p>
+    </div>
+
+    <div class="item relacionamento">
+      <div class="titulo">Relacionamento com Clientes</div>
+      <p>Como você se conecta e mantém seus clientes satisfeitos.</p>
+    </div>
+
+    <div class="item canais">
+      <div class="titulo">Canais</div>
+      <p>Meios de comunicação e entrega ao cliente.</p>
+    </div>
+
+    <div class="item clientes">
+      <div class="titulo">Segmentos de Clientes</div>
+      <p>Os grupos de pessoas ou empresas que você atende.</p>
+    </div>
+
+    <div class="item custos">
+      <div class="titulo">Estrutura de Custos</div>
+      <p>Principais gastos necessários para operar o negócio.</p>
+    </div>
+
+    <div class="item receitas">
+      <div class="titulo">Fontes de Receita</div>
+      <p>Como o negócio gera dinheiro a partir da proposta de valor.</p>
+    </div>
+  </div>
+
+  <button onclick="mostrarMensagem()">💡 Surpresa</button>
+
+  <script>
+    function mostrarMensagem() {
+      const mensagens = [
+        "Inovação é o coração do seu modelo de negócio!",
+        "Lembre-se: sem clientes, não há negócio!",
+        "Parcerias fortes criam empresas poderosas 💪",
+        "O valor que você entrega é o que faz a diferença!"
+      ];
+      const aleatorio = Math.floor(Math.random() * mensagens.length);
+      alert(mensagens[aleatorio]);
+    }
+  </script>
+
+</body>
+</html>
